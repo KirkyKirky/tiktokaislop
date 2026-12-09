@@ -24,3 +24,10 @@ jobs:
         run: |
           python -c "import requests; print('Automation environment ready')"
           
+
+      - name: Generate AI story
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python test_ai.py
+        
