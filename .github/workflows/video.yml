@@ -1,0 +1,26 @@
+
+name: TikTok AI Video Generator
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install requests piper-tts
+
+      - name: Test automation
+        run: |
+          python -c "import requests; print('Automation environment ready')"
+          
